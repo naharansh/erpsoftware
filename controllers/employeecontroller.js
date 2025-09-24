@@ -1,5 +1,5 @@
 const modules = require('../modules/hrmodule/module.js')
-const depart = require('../modules/hrmodule/departmentmodule.js')
+
 exports.createUser = async (req, res) => {
         try {
                 const employee = await modules.create(req.body)
@@ -12,14 +12,7 @@ exports.createUser = async (req, res) => {
                 console.log(error)
         }
 }
-exports.createDepartment = async (req, res) => {
-        const data = await depart.create(req.body)
-        res.status(200).json({
-                success: 'success',
-                data
-        })
 
-}
 exports.getEmployees = async (req, res) => {
         try {
                 const data = await modules.find().select('-__v').populate('department')
