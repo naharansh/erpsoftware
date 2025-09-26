@@ -1,37 +1,53 @@
-const mongoose = require('mongoose')
-const validation = require('validator')
-const payroll = mongoose.Schema({
-    basic_salery: {
-        type: Number,
-        required: [true, 'basic_salery is required'],
-        validatior: {
-            validator: (val) => validation.isDecimal(val),
-            message: 'basic_salery must be an floating value'
-        }
+const mongoose = require('mongoose');
+const validator = require('validator');
 
-    },
-    payment_date: {
-        type: Date,
-        required: [true, 'payments is required'],
-
-    },
-    net_salery: {
-        type: Number,
-        required: [true, 'net_salery is required'],
-        validate: {
-            validatior: (val) => validation.isDecimal(val),
-            message: 'it should be in the decimal form'
-        }
-    },
-    allowences: {
-        type: Number,
-        required: [true, 'allowences is required'],
-        validate: {
-            validatior: (val) => validation.isDecimal(val),
-            message: 'it should be in the decimal form'
-        },
-        default:0.0,
-
+const payrollSchema = new mongoose.Schema({
+  basic_salery: {
+    type: Number,
+    required: [true, 'basic_salery is required'],
+    validate: {
+      validator: function (val) {
+        return val > 0; // salary must be positive
+      },
+      message: 'basic_salery must be a positive number'
     }
-})
-const payrolls=mongoose.model('payroll',payroll)
+  },
+  payment_date: {
+    type: Date,
+    required: [true, 'payments is required'],
+  },
+  net_salery: {
+    type: Number,
+    required: [true, 'net_salery is required'],
+    validate: {
+      validator: function (val) {
+        return val >= 0;
+      },
+      message: 'net_salery must be a valid number'
+    }
+  },
+  allowences: {
+    type: Number,
+    required: [true, 'allowences is required'],
+    default: 0.0,
+    validate: {
+      validator: function (val) {
+        return val >= 0;
+      },
+      message: 'allowences must be a valid number'
+    }
+  },
+  payment_date:{
+    type:Date,
+    required:[true,"Payment is required"],
+
+  },
+  employee_id:{
+    type:mongoose.Types.ObjectId,
+    ref: 'employee',
+    required: true
+  }
+});
+
+const Payroll = mongoose.model('Payroll', payrollSchema);
+module.exports = Payroll;

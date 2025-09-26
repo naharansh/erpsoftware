@@ -25,5 +25,11 @@ const documents = mongoose.Schema({
         type: String,
         required: [true, "File path is required"]
     },
+    employee_id: {
+        type: mongoose.Types.ObjectId,
+        ref: 'employee', // must exactly match your Employee model name
+        required: true
+      }
 })
 const document=mongoose.model('documents',documents)
+module.exports=document

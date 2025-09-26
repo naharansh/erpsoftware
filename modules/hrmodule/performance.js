@@ -3,7 +3,7 @@ const validation = require('validator')
 const Performance = new mongoose.Schema({
     Review_Date: {
         type: Date,
-        required: [true, 'review_date is required'],
+        default:new Date().now
     },
     Ratings: {
         type: Number,
@@ -41,6 +41,10 @@ const Performance = new mongoose.Schema({
     increment_effective_date: {
         type: Date,
         required: [true, 'ending period is requried'],
+    },
+    employee_id:{
+        type:mongoose.Types.ObjectId,
+        ref:'employee'
     }
 })
 const modalss=mongoose.model('performance',Performance)

@@ -7,7 +7,7 @@ const leaves=mongoose.Schema({
         
     },
     END_DATE:{
-        type:Date.UTC,
+        type:Date,
         required:[true,'end_date is required'],
 
     },
@@ -39,7 +39,15 @@ const leaves=mongoose.Schema({
         required:[true,'Status is required']
         
 
-    }
+    },
+  employee_id: {
+    type: mongoose.Types.ObjectId,
+    ref: 'employee', // must exactly match your Employee model name
+    required: true
+  },
 
+},{
+    version:true
 })
-const reasons=mongoose.model('leaves',leaves)
+
+module.exports=mongoose.model('leaves',leaves)

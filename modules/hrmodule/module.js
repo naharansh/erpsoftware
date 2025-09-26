@@ -65,6 +65,10 @@ const Employee = new mongoose.Schema({
         default: 'active',
         required: [true, 'status is required'],
 
+    },
+    Jobs:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'Jobs'
     }
 
 })
